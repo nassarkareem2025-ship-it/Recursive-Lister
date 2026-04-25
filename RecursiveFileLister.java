@@ -17,9 +17,7 @@ public class RecursiveFileLister extends JFrame {
         add(titlePnl, BorderLayout.NORTH);
 
         //Scroll Pane
-        JPanel textPnl = new JPanel();
-        textPnl.add(scrollPane);
-        add(textPnl, BorderLayout.CENTER);
+        add(scrollPane, BorderLayout.CENTER);
 
         //Button Panel
         JPanel btnPnl = new JPanel();
@@ -48,9 +46,10 @@ public class RecursiveFileLister extends JFrame {
         if (files == null) return;
         for (File file : files){
             if (file.isDirectory()){
-
+                textArea.append(indent + "[DIR] " + file.getName() + "\n");
+                recursive(file, indent + "    ");
             }else{
-
+                textArea.append(indent + "[FILE] " + file.getName() + "\n");
             }
         }
     }
